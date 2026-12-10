@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { JsonLd } from "@/components/json-ld";
 import { QuoteFormLoader } from "@/components/quote-form-loader";
 import {
   cities,
@@ -9,6 +10,7 @@ import {
   services,
   site,
 } from "@/config/site";
+import { homeOrganization, homeWebSite } from "@/lib/schema";
 import { shareMeta } from "@/lib/share-meta";
 
 const title = `TreeList: Find the Best Tree Service Companies Near You`;
@@ -33,6 +35,7 @@ export default function HomePage() {
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6">
+      <JsonLd data={[homeOrganization(), homeWebSite()]} />
       <section className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_22rem]">
         <div>
           <p className="text-sm font-medium text-primary">{site.tagline}</p>

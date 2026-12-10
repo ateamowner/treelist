@@ -44,6 +44,39 @@ export function publisherOrganization(city: City) {
   };
 }
 
+/**
+ * Homepage Organization (12/9 visibility audit: homepage had no JSON-LD).
+ * Same @id as the city/service publisher so Google merges them. Directory,
+ * not a contractor: no address, phone, ratings, or areaServed.
+ */
+export function homeOrganization() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": organizationId(),
+    name: site.legalName,
+    alternateName: site.name,
+    description: `${site.name} is a directory that publishes city pages for tree service and routes quote requests to listed companies. ${site.name} is not a tree contractor and does not perform field work.`,
+    url: `${siteOrigin()}/`,
+    email: site.email,
+    knowsAbout: "Tree service directory",
+  };
+}
+
+/** Homepage WebSite. No SearchAction: the site has no search page. */
+export function homeWebSite() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${siteOrigin()}/#website`,
+    name: site.name,
+    url: `${siteOrigin()}/`,
+    description: site.description,
+    inLanguage: "en-US",
+    publisher: { "@id": organizationId() },
+  };
+}
+
 /** ItemList of real listed tree companies only. Empty list → no schema. Never AggregateRating. */
 export function listingsItemListSchema(
   city: City,
