@@ -110,6 +110,15 @@ export default async function CityHubPage({
             </p>
           )}
           <p className="mt-3 text-base leading-7">{city.setting}</p>
+          {city.slug === "dayton-oh" ? (
+            <p className="mt-3 text-base leading-7">
+              Comparing companies? See{" "}
+              <Link href="/best-tree-service-dayton-oh-2027/" className="underline underline-offset-2">
+                best tree service companies in Dayton for 2027
+              </Link>
+              , every Dayton company we checked, A to Z.
+            </p>
+          ) : null}
 
           <h2 className="mt-8 font-heading text-xl font-semibold">
             Services in {city.name}

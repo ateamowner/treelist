@@ -12,7 +12,7 @@ function loc(path: string): string {
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticRoutes = ["/", "/privacy/", "/for-pros/", "/sources/"].map((path) => ({
+  const staticRoutes = ["/", "/privacy/", "/for-pros/", "/sources/", "/best-tree-service-dayton-oh-2027/"].map((path) => ({
     url: loc(path),
     lastModified: new Date(),
     changeFrequency: "weekly" as const,

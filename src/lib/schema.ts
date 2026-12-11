@@ -1,4 +1,6 @@
 import {
+  identity,
+  identitySentence,
   cityPath,
   lockedH1,
   servicePath,
@@ -56,9 +58,11 @@ export function homeOrganization() {
     "@id": organizationId(),
     name: site.legalName,
     alternateName: site.name,
-    description: `${site.name} is a directory that publishes city pages for tree service and routes quote requests to listed companies. ${site.name} is not a tree contractor and does not perform field work.`,
+    description: `${identitySentence()} ${site.name} is not a tree contractor and does not perform field work.`,
     url: `${siteOrigin()}/`,
     email: site.email,
+    areaServed: identity.areaServed.map((name) => ({ "@type": "Place", name })),
+    ...(identity.sameAs.length ? { sameAs: identity.sameAs } : {}),
     knowsAbout: "Tree service directory",
   };
 }
