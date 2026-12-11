@@ -596,3 +596,38 @@ export const costGuide = {
   disclaimer:
     "This is a national published range, not a city-specific survey. TreeList does not invent city-specific dollar amounts.",
 } as const;
+
+/**
+ * Site identity (AIO, 2026-12-11). One sentence that says what the site is,
+ * where it covers, and how companies get listed. Used on the homepage,
+ * the Dayton guide, llms.txt and the Organization JSON-LD.
+ *
+ * TODO(Anthony): set `operator` to who runs TreeList (person or company name,
+ * as you want it shown). Left null on purpose so nothing is invented.
+ * TODO(Anthony): confirm `listingMethod`. It describes how the 3 Dayton rows
+ * were checked (company site + BBB, 10/26/2026, from PR #15); the full
+ * criteria in PR #17 (/how-we-list/) are still marked TBD.
+ * TODO(Anthony): add real profile URLs to `sameAs` (Google Business Profile,
+ * LinkedIn, Facebook) once they exist. None were found on 2026-12-11.
+ */
+export const identity = {
+  operator: null as string | null,
+  areaLabel: "Dayton and the Miami Valley, Ohio",
+  areaServed: ["Dayton, OH", "Miami Valley, OH"],
+  listingMethod:
+    "A company is listed only after we check its name, phone and address against its own website and its BBB profile. Standard listings are free; Featured and Exclusive spots are paid and labeled.",
+  /** Look-alike: a Canadian tree-care directory with the same name. */
+  notAffiliatedWith: ["treelist.ca"],
+  sameAs: [] as string[],
+};
+
+export function identitySentence() {
+  const runBy = identity.operator ? `, run by ${identity.operator},` : "";
+  return `${site.name} (${site.domain})${runBy} is an independent directory of tree service companies, starting with ${identity.areaLabel}. ${identity.listingMethod}`;
+}
+
+export function notAffiliatedLine() {
+  return identity.notAffiliatedWith.length
+    ? `Not affiliated with ${identity.notAffiliatedWith.join(" or ")}.`
+    : "";
+}
