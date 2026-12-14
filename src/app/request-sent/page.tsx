@@ -3,7 +3,7 @@ import Link from "next/link";
 import { site } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: `Request sent — ${site.name}`,
+  title: `Request sent | ${site.name}`,
   robots: { index: false, follow: false },
 };
 

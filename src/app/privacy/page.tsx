@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { site } from "@/config/site";
 import { shareMeta } from "@/lib/share-meta";
 
-const title = `Privacy Policy — ${site.name}`;
+const title = `Privacy Policy: How ${site.name} Handles Quote Form Data`;
 const description =
   `How ${site.name} collects quote-form data and shares it with tree service companies.`;
 

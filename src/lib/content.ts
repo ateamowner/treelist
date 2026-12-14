@@ -298,9 +298,9 @@ export function hubFaqs(city: City): Faq[] {
 
 export function metaDescription(city: City, service: Service): string {
   if (city.status === "coming_soon") {
-    return `${lockedH1(service, city)}. ${site.name} directory page (coming soon). Request a quote and we route it. Not a contractor.`;
+    return `Best ${service.name} in ${city.name} (${site.year}). ${site.name} directory page (coming soon). Request a quote and we route it. Not a contractor.`;
   }
-  return `${lockedH1(service, city)}. Compare listed companies and request a callback. ${site.name} is a directory, not a tree shop.`;
+  return `Best ${service.name} in ${city.name} (${site.year}). Compare listed companies and request a callback. ${site.name} is a directory, not a tree shop.`;
 }
 
 function joinAnd(names: string[]): string {
