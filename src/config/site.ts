@@ -17,7 +17,7 @@ export const site = {
   tagline: "A directory of tree service companies. Not a contractor.",
   year: 2026,
   description:
-    "TreeList is a lead-generation directory for tree service. We publish a unique page per city, label paid placements, and route quote requests to local companies.",
+    "TreeList is a lead-generation directory for tree service. We publish a page per city, label paid placements, and route quote requests to local companies.",
   theme: {
     background: "#f3efe4",
     foreground: "#161914",
@@ -578,15 +578,25 @@ const serviceTitleNoun: Record<string, string> = {
   "emergency-tree-service": "Emergency Tree Service",
 };
 
-/** Title tag: "Best <noun> in City, ST — year", keeping "Best" (Anthony 10/16); shorter fallbacks for long names. */
+/**
+ * Title tag: "Best <noun> in City, ST (year): Compare Local Listings", keeping "Best"
+ * (Anthony 10/16) and no em dash. Picks the first option that is 50 to 60 characters.
+ */
 export function pageTitle(service: Service, city: City): string {
   const noun = serviceTitleNoun[service.slug] ?? service.name;
+  const base = `Best ${noun} in ${city.name}, ${city.stateAbbr}`;
   const options = [
-    `Best ${noun} in ${city.name}, ${city.stateAbbr} — ${site.year}`,
-    `Best ${noun} in ${city.name}, ${city.stateAbbr}`,
-    `Best ${service.name} in ${city.name}, ${city.stateAbbr}`,
+    `${base} (${site.year}): Compare Local Listings`,
+    `${base} (${site.year}): Local Listings`,
+    `${base} (${site.year}) | ${site.name}`,
+    `${base}: Compare Local Listings`,
+    `${base} | ${site.name}`,
   ];
-  return options.find((title) => title.length <= 60) ?? lockedH1(service, city);
+  return (
+    options.find((title) => title.length >= 50 && title.length <= 60) ??
+    options.find((title) => title.length <= 60) ??
+    `Best ${service.name} in ${city.name}, ${city.stateAbbr}`
+  );
 }
 
 export const costGuide = {
