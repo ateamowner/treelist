@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { IdentityLine } from "@/components/identity-line";
 import { JsonLd } from "@/components/json-ld";
 import { QuoteFormLoader } from "@/components/quote-form-loader";
 import {
@@ -59,6 +60,17 @@ export default function HomePage() {
           </p>
         </div>
         <QuoteFormLoader />
+      </section>
+
+      <section id="about-this-directory" className="mt-10 max-w-3xl">
+        <IdentityLine />
+        <p className="mt-3 text-base leading-7">
+          Comparing Dayton tree companies?{" "}
+          <Link href="/best-tree-service-dayton-oh-2027/" className="underline underline-offset-2">
+            Best tree service companies in Dayton, OH (2027)
+          </Link>{" "}
+          lists every Dayton company we checked, A to Z.
+        </p>
       </section>
 
       <section id="cities" className="mt-14">
