@@ -81,6 +81,25 @@ export function homeWebSite() {
   };
 }
 
+/**
+ * Homepage only (12/21 ranking pull). ItemList of the live city tree-service
+ * pages, which are pages, not companies. No ratings.
+ */
+export function homeCitiesItemListSchema(liveCities: City[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: `${site.name} tree service directory: live city pages`,
+    numberOfItems: liveCities.length,
+    itemListElement: liveCities.map((city, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: `Tree service in ${city.name}, ${city.stateAbbr}`,
+      url: `${siteOrigin()}${servicePath(city, "tree-service")}`,
+    })),
+  };
+}
+
 /** ItemList of real listed tree companies only. Empty list → no schema. Never AggregateRating. */
 export function listingsItemListSchema(
   city: City,
@@ -101,7 +120,12 @@ export function listingsItemListSchema(
         name: listing.name,
         telephone: listing.phone,
         description: listing.blurb,
-        ...(listing.profile_url ? { url: listing.profile_url } : {}),
+        ...(listingProfileUrl(listing)
+          ? {
+              url: listingProfileUrl(listing),
+              sameAs: [listingProfileUrl(listing)],
+            }
+          : {}),
         ...(listing.license_id ? { identifier: listing.license_id } : {}),
         areaServed: listing.areas_served.map((area) => ({
           "@type": "City",
@@ -110,6 +134,26 @@ export function listingsItemListSchema(
       },
     })),
   };
+}
+
+/**
+ * Listing cards and listing schema link only to a BBB or Google profile.
+ * Company websites are kept in the data for verification but never linked.
+ */
+export function listingProfileUrl(listing: Listing): string | undefined {
+  const candidates = [
+    listing.bbb_url,
+    listing.bbb_profile,
+    listing.google_profile_url,
+    listing.profile_url,
+  ];
+  return candidates.find(
+    (url) =>
+      typeof url === "string" &&
+      /^https:\/\/(www\.)?(bbb\.org\/|google\.com\/maps|maps\.google\.com\/|g\.page\/|maps\.app\.goo\.gl\/)/.test(
+        url
+      )
+  );
 }
 
 export function faqPageSchema(faqs: Faq[]) {

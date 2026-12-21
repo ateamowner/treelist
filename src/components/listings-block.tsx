@@ -1,4 +1,5 @@
 import { site } from "@/config/site";
+import { listingProfileUrl } from "@/lib/schema";
 import type { Listing } from "@/types/listing";
 
 const TIER_LABEL: Record<Listing["tier"], string> = {
@@ -48,8 +49,13 @@ export function ListingsBlock({ listings }: { listings: Listing[] }) {
                 )}
               </div>
               <h3 className="mt-2 font-heading text-lg font-semibold">
-                {listing.profile_url ? (
-                  <a href={listing.profile_url} className="hover:underline">
+                {listingProfileUrl(listing) ? (
+                  <a
+                    href={listingProfileUrl(listing)}
+                    rel="noopener nofollow"
+                    target="_blank"
+                    className="hover:underline"
+                  >
                     {listing.name}
                   </a>
                 ) : (
@@ -80,6 +86,33 @@ export function ListingsBlock({ listings }: { listings: Listing[] }) {
                   <div>
                     <dt className="inline font-medium">License: </dt>
                     <dd className="inline">{listing.license_id}</dd>
+                  </div>
+                ) : null}
+                {listingProfileUrl(listing) ? (
+                  <div>
+                    <dt className="inline font-medium">Profile: </dt>
+                    <dd className="inline">
+                      <a
+                        href={listingProfileUrl(listing)}
+                        rel="noopener nofollow"
+                        target="_blank"
+                        className="underline"
+                      >
+                        {listingProfileUrl(listing)?.includes("bbb.org")
+                          ? "View on BBB"
+                          : "View on Google"}
+                      </a>
+                    </dd>
+                  </div>
+                ) : null}
+                {listing.last_verified ? (
+                  <div>
+                    <dt className="inline font-medium">Last verified: </dt>
+                    <dd className="inline">
+                      <time dateTime={listing.last_verified}>
+                        {listing.last_verified}
+                      </time>
+                    </dd>
                   </div>
                 ) : null}
               </dl>

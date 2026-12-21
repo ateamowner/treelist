@@ -21,20 +21,24 @@
   {
     "city_slug": "dayton-oh",
     "service_slug": "tree-service",
-    "name": "Aaron's Tree & Landscaping Services, LLC",
+    "name": "Tackett's Tree Service",
     "areas_served": [
       "Dayton",
-      "Englewood",
-      "Fairborn",
-      "Centerville",
       "Beavercreek",
-      "Clayton"
+      "Centerville"
     ],
-    "phone": "(937) 278-3405",
+    "phone": "(937) 630-2743",
     "license_id": "",
-    "blurb": "Dayton tree and landscaping shop at 2910 Needmore Rd, serving the area since 1983 (per company site): tree and shrub trimming and removal, stump work and 24-hour emergency storm service. Its site says a certified arborist is on hand. Ohio does not issue a state tree-service license. Address and phone match the company site and its BBB listing. Last verified 10/26/2026. Sources: https://www.aaronstreeservicellc.com/about-us/ and https://www.bbb.org/us/oh/dayton/category/arborist/accredited",
+    "blurb": "Dayton tree company with its headquarters at 1905 Radio Rd, Dayton, and offices in Beavercreek and Centerville. Its site lists tree care across the Greater Dayton area and says it is open 24/7, including emergency service. Ohio does not issue a state tree-service license.",
     "tier": "standard",
-    "profile_url": "https://www.aaronstreeservicellc.com/"
+    "profile_url": "https://tackettstreeservice.com/",
+    "bbb_url": "https://www.bbb.org/us/oh/dayton/profile/tree-service/tacketts-tree-service-0322-23808",
+    "last_verified": "2026-12-21",
+    "sources": [
+      "https://tackettstreeservice.com/",
+      "https://www.bbb.org/us/oh/dayton/profile/tree-service/tacketts-tree-service-0322-23808"
+    ],
+    "bbb_profile": "https://www.bbb.org/us/oh/dayton/profile/tree-service/tacketts-tree-service-0322-23808"
   },
   {
     "city_slug": "dayton-oh",
@@ -45,9 +49,61 @@
     ],
     "phone": "(937) 298-5780",
     "license_id": "",
-    "blurb": "Dayton tree company at 1000 Pruden Ave, started in 2000 (per BBB), doing pruning, tree and stump removal, Emerald Ash Borer treatment, cabling and bracing for homes, businesses and public properties. Its site says quotes come from ISA-certified arborists. Ohio does not issue a state tree-service license. Address and Dayton phone match the company site and its BBB profile. Last verified 10/26/2026. Sources: https://www.treecareinc.com/get-a-quote/ and https://www.bbb.org/us/oh/dayton/profile/tree-service/tree-care-inc-0322-5001733",
+    "blurb": "Dayton tree company at 1000 Pruden Ave, Dayton. Its site lists a Dayton phone line, 937.298.5780, and its BBB profile lists the same address. Ohio does not issue a state tree-service license.",
     "tier": "standard",
     "profile_url": "https://www.treecareinc.com/",
+    "bbb_url": "https://www.bbb.org/us/oh/dayton/profile/tree-service/tree-care-inc-0322-5001733",
+    "last_verified": "2026-12-21",
+    "sources": [
+      "https://www.treecareinc.com/",
+      "https://www.bbb.org/us/oh/dayton/profile/tree-service/tree-care-inc-0322-5001733"
+    ],
     "bbb_profile": "https://www.bbb.org/us/oh/dayton/profile/tree-service/tree-care-inc-0322-5001733"
+  },
+  {
+    "city_slug": "dayton-oh",
+    "service_slug": "tree-service",
+    "name": "Aaron's Tree & Landscaping Services, LLC",
+    "areas_served": [
+      "Dayton"
+    ],
+    "phone": "(937) 278-3405",
+    "license_id": "",
+    "blurb": "Dayton tree and landscaping company at 2910 Needmore Road, Dayton. Its site says it has served Dayton since 1983, has a certified arborist on staff, and offers tree trimming, tree removal and 24-hour emergency storm service. Ohio does not issue a state tree-service license.",
+    "tier": "standard",
+    "profile_url": "https://www.aaronstreeservicellc.com/",
+    "bbb_url": "https://www.bbb.org/us/oh/dayton/profile/tree-service/aarons-tree-and-landscaping-services-llc-0322-165",
+    "last_verified": "2026-12-21",
+    "sources": [
+      "https://www.aaronstreeservicellc.com/",
+      "https://www.aaronstreeservicellc.com/about-us/",
+      "https://www.bbb.org/us/oh/dayton/profile/tree-service/aarons-tree-and-landscaping-services-llc-0322-165"
+    ],
+    "bbb_profile": "https://www.bbb.org/us/oh/dayton/profile/tree-service/aarons-tree-and-landscaping-services-llc-0322-165"
+  },
+  {
+    "city_slug": "dayton-oh",
+    "service_slug": "tree-service",
+    "name": "1st Choice R&R Tree Service LLC",
+    "areas_served": [
+      "Dayton",
+      "Oakwood",
+      "Kettering",
+      "Centerville",
+      "Beavercreek",
+      "Xenia"
+    ],
+    "phone": "(937) 572-9846",
+    "license_id": "",
+    "blurb": "Locally owned tree service in Dayton, Ohio, at 3189 Plainfield Rd, Kettering (per its BBB profile). Its site offers tree removal, pruning, stump removal, land clearing and debris removal across the Greater Dayton area. Phone 937-572-9846 matches its site and BBB profile. Ohio does not issue a state tree-service license.",
+    "tier": "standard",
+    "profile_url": "https://1stchoicerrtreeservice.com/",
+    "bbb_url": "https://www.bbb.org/us/oh/kettering/profile/tree-service/1st-choice-r-r-tree-service-0322-52716",
+    "last_verified": "2026-12-21",
+    "sources": [
+      "https://1stchoicerrtreeservice.com/",
+      "https://www.bbb.org/us/oh/kettering/profile/tree-service/1st-choice-r-r-tree-service-0322-52716"
+    ],
+    "bbb_profile": "https://www.bbb.org/us/oh/kettering/profile/tree-service/1st-choice-r-r-tree-service-0322-52716"
   }
 ]

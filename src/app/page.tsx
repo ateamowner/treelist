@@ -11,10 +11,16 @@ import {
   services,
   site,
 } from "@/config/site";
-import { homeOrganization, homeWebSite } from "@/lib/schema";
+import {
+  homeCitiesItemListSchema,
+  homeOrganization,
+  homeWebSite,
+} from "@/lib/schema";
 import { shareMeta } from "@/lib/share-meta";
 
-const title = `TreeList: Find the Best Tree Service Companies Near You`;
+// 12/21 ranking pull: homepage fell out of the top 20 for "tree service directory".
+// Lead the title with that phrase. 60 chars, keeps "Best", no em dash.
+const title = `Tree Service Directory: Find the Best Tree Companies by City`;
 const description =
   site.description;
 
@@ -36,7 +42,9 @@ export default function HomePage() {
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6">
-      <JsonLd data={[homeOrganization(), homeWebSite()]} />
+      <JsonLd
+        data={[homeOrganization(), homeWebSite(), homeCitiesItemListSchema(live)]}
+      />
       <section className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_22rem]">
         <div>
           <p className="text-sm font-medium text-primary">{site.tagline}</p>
@@ -104,6 +112,20 @@ export default function HomePage() {
                   All {city.name} services
                 </Link>
               </p>
+              <ul className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-sm">
+                {services
+                  .filter((service) => service.slug !== "tree-service")
+                  .map((service) => (
+                    <li key={service.slug}>
+                      <Link
+                        href={servicePath(city, service)}
+                        className="underline-offset-2 hover:underline"
+                      >
+                        {service.name} in {city.name}
+                      </Link>
+                    </li>
+                  ))}
+              </ul>
             </li>
           ))}
         </ul>
@@ -130,6 +152,71 @@ export default function HomePage() {
             </li>
           ))}
         </ol>
+      </section>
+
+      <section id="directory" className="mt-14">
+        <h2 className="font-heading text-2xl font-semibold">
+          Browse the tree service directory by city
+        </h2>
+        <p className="mt-2 max-w-2xl text-base text-muted-foreground">
+          Every city and nearby-town page in the directory, with its tree
+          service page. Each page has its own quote form.
+        </p>
+        <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {live.map((city) => {
+            const nearby = cities.filter(
+              (item) => item.parentSlug === city.slug
+            );
+            return (
+              <li
+                key={city.slug}
+                className="rounded-lg border border-border bg-card p-4 text-sm"
+              >
+                <p className="font-medium">
+                  <Link
+                    href={cityPath(city)}
+                    className="underline-offset-2 hover:underline"
+                  >
+                    {city.name}, {city.stateAbbr}
+                  </Link>
+                  {" · "}
+                  <Link
+                    href={servicePath(city, "tree-service")}
+                    className="underline-offset-2 hover:underline"
+                  >
+                    Tree service in {city.name}
+                  </Link>
+                </p>
+                {nearby.length > 0 ? (
+                  <ul className="mt-2 space-y-1 text-muted-foreground">
+                    {nearby.map((town) => (
+                      <li key={town.slug}>
+                        <Link
+                          href={cityPath(town)}
+                          className="underline-offset-2 hover:underline"
+                        >
+                          {town.name}, {town.stateAbbr}
+                        </Link>
+                        {" · "}
+                        <Link
+                          href={servicePath(town, "tree-service")}
+                          className="underline-offset-2 hover:underline"
+                        >
+                          Tree service in {town.name}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+              </li>
+            );
+          })}
+        </ul>
+        <p className="mt-4 text-sm">
+          <Link href="/sources/" className="underline underline-offset-2">
+            Sources behind our cost ranges
+          </Link>
+        </p>
       </section>
 
       <section className="mt-14">
