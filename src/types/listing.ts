@@ -10,6 +10,8 @@ export type Listing = {
   profile_url: string;
   city_slug: string;
   service_slug: string;
+  /** Cited BBB profile URL, when one was verified. Linked instead of copying ratings. */
+  bbb_profile?: string;
   /** BBB profile verified to be this company. Linked from the card. No rating shown. */
   bbb_url?: string;
   /** Google Business profile URL, only if verified. Linked from the card. */
