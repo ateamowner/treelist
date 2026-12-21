@@ -37,7 +37,8 @@
     "sources": [
       "https://tackettstreeservice.com/",
       "https://www.bbb.org/us/oh/dayton/profile/tree-service/tacketts-tree-service-0322-23808"
-    ]
+    ],
+    "bbb_profile": "https://www.bbb.org/us/oh/dayton/profile/tree-service/tacketts-tree-service-0322-23808"
   },
   {
     "city_slug": "dayton-oh",
@@ -56,7 +57,8 @@
     "sources": [
       "https://www.treecareinc.com/",
       "https://www.bbb.org/us/oh/dayton/profile/tree-service/tree-care-inc-0322-5001733"
-    ]
+    ],
+    "bbb_profile": "https://www.bbb.org/us/oh/dayton/profile/tree-service/tree-care-inc-0322-5001733"
   },
   {
     "city_slug": "dayton-oh",
@@ -76,7 +78,8 @@
       "https://www.aaronstreeservicellc.com/",
       "https://www.aaronstreeservicellc.com/about-us/",
       "https://www.bbb.org/us/oh/dayton/profile/tree-service/aarons-tree-and-landscaping-services-llc-0322-165"
-    ]
+    ],
+    "bbb_profile": "https://www.bbb.org/us/oh/dayton/profile/tree-service/aarons-tree-and-landscaping-services-llc-0322-165"
   },
   {
     "city_slug": "dayton-oh",
@@ -100,6 +103,7 @@
     "sources": [
       "https://1stchoicerrtreeservice.com/",
       "https://www.bbb.org/us/oh/kettering/profile/tree-service/1st-choice-r-r-tree-service-0322-52716"
-    ]
+    ],
+    "bbb_profile": "https://www.bbb.org/us/oh/kettering/profile/tree-service/1st-choice-r-r-tree-service-0322-52716"
   }
 ]

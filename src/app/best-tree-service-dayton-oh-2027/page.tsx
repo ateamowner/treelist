@@ -5,7 +5,7 @@ import { JsonLd } from "@/components/json-ld";
 import { MethodBox } from "@/components/method-box";
 import { getCity, servicePath, services, site } from "@/config/site";
 import { getListings } from "@/lib/listings";
-import { breadcrumbSchema } from "@/lib/schema";
+import { breadcrumbSchema, listingProfileUrl } from "@/lib/schema";
 import { shareMeta } from "@/lib/share-meta";
 import type { Listing } from "@/types/listing";
 
@@ -24,7 +24,8 @@ const CITY_SLUG = "dayton-oh";
 type Company = {
   name: string;
   phone: string;
-  url: string;
+  /** BBB or Google profile only. Company websites are never linked. */
+  url?: string;
   bbbProfile?: string;
   areas: string[];
   tiers: Listing["tier"][];
@@ -44,7 +45,7 @@ function daytonCompanies(): Company[] {
       const company: Company = existing ?? {
         name: listing.name,
         phone: listing.phone,
-        url: listing.profile_url,
+        url: listingProfileUrl(listing),
         bbbProfile: listing.bbb_profile,
         areas: listing.areas_served,
         tiers: [],
@@ -200,9 +201,13 @@ export default function BestTreeServiceDayton2027() {
               </span>
             ) : null}
             <h3 className="mt-1 font-heading text-lg font-semibold">
-              <a href={c.url} className="hover:underline" rel="nofollow">
-                {c.name}
-              </a>
+              {c.url ? (
+                <a href={c.url} className="hover:underline" rel="nofollow">
+                  {c.name}
+                </a>
+              ) : (
+                c.name
+              )}
             </h3>
             <dl className="mt-2 grid gap-1 text-sm">
               <div>
