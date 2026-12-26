@@ -15,7 +15,21 @@ export const site = {
   formAccessKey: "c0e21cad-ae27-426a-85d1-275daa226af2",
   formRedirect: "https://treelist.ai/request-sent/",
   tagline: "A directory of tree service companies. Not a contractor.",
-  year: 2026,
+  /** Year label in titles, H1s and link text (2027 seasonal refresh, draft 01). */
+  year: 2027,
+  /**
+   * Footer copyright year: the build year in US Eastern time, never earlier
+   * than 2026 (2027 seasonal refresh, draft 01).
+   */
+  copyrightYear: Math.max(
+    2026,
+    Number(
+      new Intl.DateTimeFormat("en-US", {
+        timeZone: "America/New_York",
+        year: "numeric",
+      }).format(new Date()),
+    ),
+  ),
   description:
     "TreeList is a lead-generation directory for tree service. We publish a page per city, label paid placements, and route quote requests to local companies.",
   theme: {

@@ -19,7 +19,7 @@ export default function PrivacyPage() {
       <h1 className="font-heading text-4xl font-semibold tracking-tight">
         Privacy
       </h1>
-      <p className="mt-4 text-sm text-muted-foreground">Effective {site.year}.</p>
+      <p className="mt-4 text-sm text-muted-foreground">Effective 2026.</p>
       <p className="mt-4 leading-7">
         {site.name} ({site.domain}) is a directory. We collect information so
         we can route a quote request to a tree service company. We are not that
