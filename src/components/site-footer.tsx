@@ -46,7 +46,7 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="border-t border-border px-4 py-4 text-center text-xs text-muted-foreground">
-        © {site.year} {site.legalName}. A directory, not a contractor.
+        © {site.copyrightYear} {site.legalName}. A directory, not a contractor.
       </div>
     </footer>
   );
